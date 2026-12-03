@@ -1,0 +1,17 @@
+Framecut Windows x64 体验版
+
+启动
+1. 在 Windows 10/11 x64 上完整解压 ZIP，再打开 Framecut.exe。
+2. 它会启动本机服务，并在默认浏览器中打开工作台。建议使用 Edge 或 Chrome。使用期间请保留控制台窗口；关闭控制台即可退出本机服务。
+3. 完整工作台需要 Python 3.9 或更新版本。导入、素材抽帧、导出和准备分发需要 FFmpeg 及 ffprobe。缺少依赖时，双击 Install-dependencies.cmd 通过 WinGet 安装，然后从资源管理器重新启动 Framecut.exe。安装脚本需要联网。
+4. 没有 WinGet 时，可从 https://www.python.org/downloads/windows/ 安装 Python。通过 https://ffmpeg.org/download.html 获取含 libx264 编码器的 Windows 版本，将 ffmpeg.exe 和 ffprobe.exe 放入 Framecut.exe 旁的 bin 文件夹，或加入 PATH。
+5. 只体验样片时，也可直接用 Edge 或 Chrome 打开 resources\ui\index.html。
+
+使用
+「本地工程」可以新建工程并导入视频。点击「审核通过」后，在「导出与发布」中生成投稿任务。抖音、快手直发需要相应官方授权，小红书、视频号、B 站使用各自的官方创作后台。点击「查看素材」会打开该版本的素材文件夹。
+使用 AI 剪辑需要另外安装并登录本机的 Windows 版 Codex CLI。启动后可用「交给 Codex 剪辑」，也可在「连接 Codex」复制注册命令到 PowerShell 并开启新的 Codex 会话。移动程序目录后需要重新注册 MCP。
+桌面工程默认保存在 %LOCALAPPDATA%\Framecut\data。离线样片页使用浏览器自己的存储。
+系统文件选择器、保存对话框和字幕绘制使用 Windows 自带的 Windows PowerShell 5.1。
+
+本机验证
+在解压目录打开 PowerShell，运行 .\Framecut.exe --self-test。它会在独立临时目录中验证导入、中文字幕渲染、音视频和封面导出、本地分发准备、MCP 读取与跨进程锁。检查通过后显示 PASS，不会向任何账号投稿。
